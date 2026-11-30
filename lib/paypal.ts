@@ -16,12 +16,26 @@ export const paypal = {
         purchase_units: [
           {
             amount: {
-              currencyCode: "USD",
-              validate: price,
+              currency_code: "USD",
+              value: price.toFixed(2),
             },
           },
         ],
       }),
+    });
+
+    return handleResponse(response);
+  },
+  capturePayment: async function capturePayment(orderId: string) {
+    const accessToken = await generateAccessToken();
+    const url = `${base}/v2/checkout/orders/${orderId}/capture`;
+
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
     });
 
     return handleResponse(response);
@@ -32,6 +46,7 @@ export const paypal = {
 
 async function generateAccessToken() {
   const { PAYPAL_CLIENT_ID, PAYPAL_APP_SECRET } = process.env;
+
   const auth = Buffer.from(`${PAYPAL_CLIENT_ID}:${PAYPAL_APP_SECRET}`).toString(
     "base64",
   );
