@@ -1,3 +1,4 @@
+import { PayPalAccessTokenResponse } from "./../types/index";
 const base = process.env.PAYPAL_API_URL || "https://api-m.sandbox.paypal.com";
 
 export const paypal = {
@@ -51,6 +52,8 @@ async function generateAccessToken() {
     "base64",
   );
 
+  console.log(auth);
+
   const response = await fetch(`${base}/v1/oauth2/token`, {
     method: "POST",
     body: "grant_type=client_credentials",
@@ -60,7 +63,9 @@ async function generateAccessToken() {
     },
   });
 
-  const jsonData = await handleResponse(response);
+  const jsonData = (await handleResponse(
+    response,
+  )) as PayPalAccessTokenResponse;
 
   return jsonData.access_token;
 }

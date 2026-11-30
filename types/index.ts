@@ -28,3 +28,9 @@ export type Order = z.infer<typeof insertOrderSchema> & {
   orderItems: OrderItem[];
   user: { name: string; email: string };
 };
+
+export type PayPalAccessTokenResponse = {
+  access_token: string;
+  token_type: string;
+  expires_in: number;
+};
