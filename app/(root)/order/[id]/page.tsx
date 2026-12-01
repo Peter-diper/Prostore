@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import OrderDetaiTable from "./order-details-table";
 import { ShippingAddress } from "../../../../types";
 
-export const metada: Metadata = {
-  title: "Order Details",
+export const metadata: Metadata = {
+  title: "Prostore | Order Details",
 };
 
 const OrderDetailsPage = async (props: { params: Promise<{ id: string }> }) => {
