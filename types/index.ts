@@ -1,3 +1,4 @@
+import { paymentResultSchema } from "./../lib/validators";
 import { z } from "zod";
 import {
   insertProductSchema,
@@ -33,4 +34,16 @@ export type PayPalAccessTokenResponse = {
   access_token: string;
   token_type: string;
   expires_in: number;
+};
+
+export type PaymentResult = z.infer<typeof paymentResultSchema>;
+
+export type PayPalCreateOrderResponse = {
+  id: string;
+  status: string;
+  links: {
+    href: string;
+    rel: string;
+    method: string;
+  }[];
 };

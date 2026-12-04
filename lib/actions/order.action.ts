@@ -7,7 +7,13 @@ import { getMyCart } from "./cart.action";
 import { getUserById } from "./user.action";
 import { insertOrderSchema } from "../validators";
 import { prisma } from "../../db/prisma";
-import { CartItem } from "../../types";
+import {
+  CartItem,
+  PaymentResult,
+  PayPalCreateOrderResponse,
+} from "../../types";
+import { paypal } from "../paypal";
+import { revalidatePath } from "next/cache";
 
 // Create Order and create the Oder Items
 
@@ -116,4 +122,41 @@ export async function getOrderById(orderId: string) {
   });
 
   return convertToPlaneObject(data);
+}
+// create new paypal order
+export async function createPaypalOrder(orderId: string) {
+  try {
+    //Get order from the data base
+    const order = await prisma.order.findFirst({ where: { id: orderId } });
+
+    if (order) {
+      // Create PayPal order
+      const paypalOrder: PayPalCreateOrderResponse = await paypal.createOrder(
+        Number(order.totalPrice),
+      );
+
+      // Update order with paypal order id
+      await prisma.order.update({
+        where: { id: orderId },
+        data: {
+          paymentResult: {
+            id: paypalOrder.id,
+            email_address: "",
+            status: "",
+            pricePaid: 0,
+          },
+        },
+      });
+
+      return {
+        success: true,
+        message: "Item order created successfully",
+        data: paypalOrder.id,
+      };
+    } else {
+      throw new Error("Order not found");
+    }
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
 }

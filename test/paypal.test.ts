@@ -30,9 +30,7 @@ test("simulate capture a payment from an order", async () => {
 
   const mockCapurePayment = jest
     .spyOn(paypal, "capturePayment")
-    .mockResolvedValue({
-      status: "COMPLETED",
-    });
+    .mockResolvedValue({ status: "COMPLETED" });
 
   const captureResponse = await paypal.capturePayment(orderId);
   expect(captureResponse).toHaveProperty("status", "COMPLETED");
