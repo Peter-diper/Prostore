@@ -18,8 +18,24 @@ import {
 } from "../../../../components/ui/table";
 import Link from "next/link";
 import Image from "next/image";
+import {
+  PayPalButtons,
+  PayPalScriptProvider,
+  usePayPalScriptReducer,
+} from "@paypal/react-paypal-js";
+import {
+  createPaypalOrder,
+  approvePaypalOrder,
+} from "../../../../lib/actions/order.action";
+import { toast } from "../../../../components/ui/toast";
 
-const OrderDetaiTable = ({ order }: { order: Order }) => {
+const OrderDetaiTable = ({
+  order,
+  paypalClientId,
+}: {
+  order: Order;
+  paypalClientId: string;
+}) => {
   const {
     shippingAddress,
     orderItems,
@@ -33,6 +49,33 @@ const OrderDetaiTable = ({ order }: { order: Order }) => {
     isDeliverd,
     deliveredAt,
   } = order;
+
+  const handleCreatePayPalOrder = async (): Promise<string> => {
+    const res = await createPaypalOrder(order.id);
+
+    if (!res.success) {
+      toast.add({
+        description: res.message,
+        type: "error",
+        priority: "high",
+      });
+    }
+    if (typeof res.data !== "string" || !res.data) {
+      throw new Error("PayPal Order ID is missing");
+    }
+
+    return res.data;
+  };
+
+  const handleApprovePayPalOrder = async (data: { orderID: string }) => {
+    const res = await approvePaypalOrder(order.id, data);
+    toast.add({
+      description: res.message,
+      type: !res.message ? "error" : "success",
+      priority: "high",
+    });
+  };
+
   return (
     <>
       <Badge
@@ -138,6 +181,17 @@ const OrderDetaiTable = ({ order }: { order: Order }) => {
                 <div>Total</div>
                 <div>{formatCurrency(totalPrice)}</div>
               </div>
+              {/* paypal payment */}
+              {!isPaid && paymentMethod === "PayPal" && (
+                <div>
+                  <PayPalScriptProvider options={{ clientId: paypalClientId }}>
+                    <PayPalButtons
+                      createOrder={handleCreatePayPalOrder}
+                      onApprove={handleApprovePayPalOrder}
+                    />
+                  </PayPalScriptProvider>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
