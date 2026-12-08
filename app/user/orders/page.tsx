@@ -20,6 +20,7 @@ const OrdersPage = async (props: {
 }) => {
   const { page } = await props.searchParams;
   const orders = await getMyOrders({ page: Number(page) || 1 });
+
   return (
     <div className="space-y-2  ">
       <h2 className="h2-bold">Orders</h2>
@@ -37,8 +38,30 @@ const OrdersPage = async (props: {
           </TableHeader>
           <TableBody>
             {orders.data.map((order) => (
-              <TableRow key={order.id}>
+              <TableRow className="font-light" key={order.id}>
                 <TableCell>{formatId(order.id)}</TableCell>
+                <TableCell>
+                  {formatDateTime(order.createdAt).dateTime}
+                </TableCell>
+                <TableCell>{formatCurrency(order.totalPrice)}</TableCell>
+                <TableCell>
+                  {order.isPaid && order.paidAt
+                    ? formatDateTime(order.paidAt).dateTime
+                    : "Not Paid"}
+                </TableCell>
+                <TableCell>
+                  {order.isDeliverd && order.deliveredAt
+                    ? formatDateTime(order.deliveredAt).dateTime
+                    : "Not Delivered"}
+                </TableCell>
+                <TableCell>
+                  <Link
+                    className="hover:text-gray-400"
+                    href={`/order/${order.id}`}
+                  >
+                    <span className="px-2">Details</span>
+                  </Link>
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

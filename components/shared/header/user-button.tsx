@@ -12,6 +12,11 @@ import {
 } from "../../ui/dropdown-menu";
 import { UserIcon } from "lucide-react";
 
+const LINKS = [
+  { title: "User Profile", href: "/user/profile" },
+  { title: "Order History", href: "/user/orders" },
+];
+
 const UserButton = async () => {
   const session = await auth();
 
@@ -59,6 +64,16 @@ const UserButton = async () => {
               </div>
             </DropdownMenuLabel>
           </DropdownMenuGroup>
+
+          {LINKS.map((item) => (
+            <DropdownMenuGroup key={item.href}>
+              <DropdownMenuItem>
+                <Link href={item.href} className="w-full">
+                  {item.title}
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
+          ))}
 
           <DropdownMenuGroup>
             <DropdownMenuItem className={"p-0 mb-1"}>
