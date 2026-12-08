@@ -256,7 +256,7 @@ async function updateOrderToPaid({
 }
 
 // Get users orders
-export async function GetMyOrders({
+export async function getMyOrders({
   limit = PAGE_SIZE,
   page,
 }: {

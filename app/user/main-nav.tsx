@@ -10,7 +10,7 @@ const links = [
     href: "/user/profile",
   },
   {
-    title: "Profile",
+    title: "Orders",
     href: "/user/orders",
   },
 ];
