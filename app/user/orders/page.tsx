@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "../../../components/ui/table";
+import Pagination from "../../../components/shared/pagination";
 
 export const metada: Metadata = {
   title: "My Orders",
@@ -66,6 +67,9 @@ const OrdersPage = async (props: {
             ))}
           </TableBody>
         </Table>
+        {orders.totalPages > 1 && (
+          <Pagination totalPages={orders.totalPages} page={Number(page) || 1} />
+        )}
       </div>
     </div>
   );
