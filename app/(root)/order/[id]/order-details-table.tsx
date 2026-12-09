@@ -145,7 +145,9 @@ const OrderDetaiTable = ({
                             width={50}
                             height={50}
                           ></Image>
-                          <span className="px-2">{item.name}</span>
+                          <span className="px-2">
+                            {item.name.slice(0, 10)} ...
+                          </span>
                         </Link>
                       </TableCell>
                       <TableCell>
@@ -161,7 +163,7 @@ const OrderDetaiTable = ({
             </CardContent>
           </Card>
         </div>
-        <div className="md:col-span-2">
+        <div className="md:col-span-2 col-span-3">
           <Card>
             <CardContent className="p-4 space-y-4 gap-4">
               <h2 className="text-xl pb-4">Order Summary</h2>
@@ -183,7 +185,7 @@ const OrderDetaiTable = ({
               </div>
               {/* paypal payment */}
               {!isPaid && paymentMethod === "PayPal" && (
-                <div>
+                <div className="bg-gre500">
                   <PayPalScriptProvider options={{ clientId: paypalClientId }}>
                     <PayPalButtons
                       createOrder={handleCreatePayPalOrder}

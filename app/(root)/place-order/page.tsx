@@ -46,7 +46,7 @@ const PlaceOrderPage = async () => {
       <CheckOutSteps current={3} />
       <h1 className="py-4 text-2xl">Place Order</h1>
 
-      <div className="grid md:grid-cols-3 md:gap-5">
+      <div className="grid md:grid-cols-3  md:gap-5">
         <div className="md:col-span-2 space-y-4">
           <Card>
             <CardContent className="p-4  space-y-2">
@@ -106,7 +106,9 @@ const PlaceOrderPage = async () => {
                                 width={50}
                                 height={50}
                               />
-                              <span className="px-2">{item.name}</span>
+                              <span className="px-2">
+                                {item.name.slice(0, 10)} ...
+                              </span>
                             </Link>
                           </TableCell>
                           <TableCell>
@@ -124,7 +126,7 @@ const PlaceOrderPage = async () => {
             </CardContent>
           </Card>
         </div>
-        <div>
+        <div className="md:mt-0 mt-4">
           <Card>
             <CardContent className="p-4 gap-4 space-y-4">
               <div className="flex justify-between">

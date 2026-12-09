@@ -37,7 +37,7 @@ const CartTable = ({ cart }: { cart?: Cart }) => {
         </div>
       ) : (
         <div className="grid md:grid-cols-4 md:gap-5">
-          <div className=" md:col-span-3">
+          <div className=" md:col-span-3 overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
