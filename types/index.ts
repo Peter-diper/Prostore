@@ -47,3 +47,7 @@ export type PayPalCreateOrderResponse = {
     method: string;
   }[];
 };
+export type SalesDataType = {
+  month: string;
+  totalSales: number;
+}[];

@@ -26,7 +26,7 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
                 <Input
                   type="search"
                   placeholder="Search..."
-                  className="md:w-25 lg:w-75"
+                  className="hidden md:block ... md:w-25 lg:w-75"
                 />
               </div>
               <Menu />
