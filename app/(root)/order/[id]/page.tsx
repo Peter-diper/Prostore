@@ -5,7 +5,7 @@ import OrderDetaiTable from "./order-details-table";
 import { ShippingAddress } from "../../../../types";
 
 export const metadata: Metadata = {
-  title: "Prostore | Order Details",
+  title: "Panora | Order Details",
 };
 
 const OrderDetailsPage = async (props: { params: Promise<{ id: string }> }) => {

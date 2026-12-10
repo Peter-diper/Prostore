@@ -11,6 +11,7 @@ import {
   SquareChartGantt,
   SquareChevronLeft,
 } from "lucide-react";
+import { useSession } from "next-auth/react";
 
 const LINKS = [
   { title: "User Profile", href: "/user/profile" },
@@ -19,6 +20,9 @@ const LINKS = [
 
 const MobileUserLinksButton = () => {
   const pathname = usePathname();
+  const { data, update } = useSession();
+
+  console.log(data?.user.role);
 
   return (
     <div className="w-full flex mt-6 flex-col gap-2">
@@ -33,6 +37,18 @@ const MobileUserLinksButton = () => {
           </Link>
         </Button>
       ))}
+
+      {data && data?.user?.role === "admin" && (
+        <Button className={"w-full p-6"}>
+          <Link
+            className="w-full h-full py-6 items-center flex rounded-md justify-between"
+            href={"/admin/overview"}
+          >
+            {pathname === "/admin/overview" && <Dot className="scale-200" />}
+            Admin
+          </Link>
+        </Button>
+      )}
     </div>
   );
 };

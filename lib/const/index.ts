@@ -1,4 +1,4 @@
-export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Prostore";
+export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Panora";
 export const APP_DESCRIPTION =
   process.env.NEXT_PUBLIC_APP_DESCRIPTION ||
   "Moderb ecommerce store built with Next.js";
@@ -26,4 +26,5 @@ export const DEFUALT_PAYMENT_METHOD = process.env.DEFAULT_PAYMENT_METHOD
   ? process.env.DEFAULT_PAYMENT_METHOD
   : "PayPal";
 
-export const PAGE_SIZE = Number(process.env.PAGE_SIZE || 2);
+// number of the items that should be shown in the   page
+export const PAGE_SIZE = Number(process.env.PAGE_SIZE || 12);

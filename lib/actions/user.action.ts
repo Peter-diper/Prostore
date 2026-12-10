@@ -40,7 +40,7 @@ export async function signInWithCredentials(
 // Sign user out
 
 export async function signOutUser() {
-  await signOut();
+  await signOut({ redirectTo: "/sign-in" });
 }
 
 // Sign up user
@@ -141,7 +141,7 @@ export async function updateUserPaymentMethod(
 
 // Update user profile
 
-export async function updaetProfile(user: { name: string; email: string }) {
+export async function updateProfile(user: { name: string; email: string }) {
   try {
     const session = await auth();
     const currentUser = await prisma.user.findFirst({
@@ -150,12 +150,14 @@ export async function updaetProfile(user: { name: string; email: string }) {
 
     if (!currentUser) throw new Error("User not found");
 
-    await prisma.user.update({
+    const res = await prisma.user.update({
       where: { id: currentUser.id },
       data: { name: user.name },
     });
 
-    return { success: true, message: "User updated successfully" };
+    console.log(res);
+
+    return { success: true, messsage: "User updated successfully" };
   } catch (error) {
     return { success: false, messsage: formatError(error) };
   }

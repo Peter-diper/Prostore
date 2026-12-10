@@ -74,6 +74,16 @@ const UserButton = async () => {
               </DropdownMenuItem>
             </DropdownMenuGroup>
           ))}
+          <DropdownMenuGroup>
+            {" "}
+            {session.user.role === "admin" && (
+              <DropdownMenuItem>
+                <Link className="w-full" href="/admin/overview">
+                  Admin
+                </Link>
+              </DropdownMenuItem>
+            )}
+          </DropdownMenuGroup>
 
           <DropdownMenuGroup>
             <DropdownMenuItem className={"p-0 mb-1"}>

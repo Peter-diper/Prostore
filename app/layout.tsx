@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: { template: `%s | Prostore`, default: APP_NAME },
+  title: { template: `%s | Panora`, default: APP_NAME },
   description: APP_DESCRIPTION,
   metadataBase: new URL(SERVER_URL),
 };

@@ -1,6 +1,7 @@
 import ModeToggle from "./mode-toggle";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { SessionProvider } from "next-auth/react";
 import { EllipsisVertical, LogOut, ShoppingCart, UserIcon } from "lucide-react";
 import {
   Sheet,
@@ -53,7 +54,9 @@ const Menu = async () => {
                   </Link>
                 </Button>
               </div>
-              <MobileUserLinksButton />
+              <SessionProvider session={session}>
+                <MobileUserLinksButton />
+              </SessionProvider>
             </div>
 
             {session?.user && (
