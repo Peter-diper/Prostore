@@ -26,15 +26,67 @@ import {
 import {
   createPaypalOrder,
   approvePaypalOrder,
+  deliverOrder,
+  updateOrderToPaidByCOD,
 } from "../../../../lib/actions/order.action";
 import { toast } from "../../../../components/ui/toast";
+import { Button } from "../../../../components/ui/button";
+import { useTransition } from "react";
+
+const MarkAsPaidButton = ({ orderId }: { orderId: string }) => {
+  const [isPending, startTransition] = useTransition();
+
+  return (
+    <Button
+      type="button"
+      disabled={isPending}
+      onClick={() =>
+        startTransition(async () => {
+          const res = await updateOrderToPaidByCOD(orderId);
+
+          toast.add({
+            type: res.success ? "default" : "error",
+            description: res.message,
+          });
+        })
+      }
+    >
+      {isPending ? "processing..." : "Mark As Paid"}
+    </Button>
+  );
+};
+
+const MarkAsDeliveredButton = ({ orderId }: { orderId: string }) => {
+  const [isPending, startTransition] = useTransition();
+
+  return (
+    <Button
+      type="button"
+      disabled={isPending}
+      onClick={() =>
+        startTransition(async () => {
+          const res = await deliverOrder(orderId);
+
+          toast.add({
+            type: res.success ? "default" : "error",
+            description: res.message,
+          });
+        })
+      }
+    >
+      {isPending ? "processing..." : "Mark As Delivered"}
+    </Button>
+  );
+};
 
 const OrderDetaiTable = ({
   order,
   paypalClientId,
+  isAdmin,
 }: {
   order: Order;
   paypalClientId: string;
+  isAdmin: boolean;
 }) => {
   const {
     shippingAddress,
@@ -193,6 +245,14 @@ const OrderDetaiTable = ({
                     />
                   </PayPalScriptProvider>
                 </div>
+              )}
+              {/* Cash On Delivery */}
+              {isAdmin && !isPaid && paymentMethod === "CashOnDelivery" && (
+                <MarkAsPaidButton orderId={order.id} />
+              )}
+
+              {isAdmin && isPaid && !isDeliverd && (
+                <MarkAsDeliveredButton orderId={order.id} />
               )}
             </CardContent>
           </Card>
