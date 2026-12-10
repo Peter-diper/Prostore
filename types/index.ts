@@ -51,3 +51,12 @@ export type SalesDataType = {
   month: string;
   totalSales: number;
 }[];
+
+export type ChartsProps = {
+  data: {
+    salesData: {
+      month: string;
+      totalSales: number;
+    }[];
+  };
+};

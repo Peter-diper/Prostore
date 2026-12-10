@@ -13,6 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import Link from "next/link";
+import Charts from "./chart";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
@@ -51,6 +52,8 @@ const AdminOverviewPage = async () => {
       icon: Barcode,
     },
   ];
+
+  console.log(summary.salesData);
 
   return (
     <main className="space-y-6 pb-8">
@@ -96,7 +99,9 @@ const AdminOverviewPage = async () => {
             <CardTitle className="text-base font-semibold">Overview</CardTitle>
           </CardHeader>
 
-          <CardContent className="pl-2">{/* CHART */}</CardContent>
+          <CardContent className="pl-2">
+            <Charts data={{ salesData: summary.salesData }} />
+          </CardContent>
         </Card>
 
         {/* Recent Sales */}
