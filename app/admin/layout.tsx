@@ -13,9 +13,9 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
           <div className="flex h-16 items-center px-4">
             <Link href="/" className="w-22">
               <Image
-                src="/images/logo.svg"
-                width={48}
-                height={48}
+                src="/images/logo.png"
+                width={55}
+                height={55}
                 alt={`${APP_NAME} logo`}
                 loading="eager"
               />

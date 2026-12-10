@@ -18,9 +18,9 @@ export default function UserLayout({ children }: LayoutProps<"/">) {
             <Link href={"/"}>
               <Image
                 loading="eager"
-                src={"/images/logo.svg"}
-                height={48}
-                width={48}
+                src={"/images/logo.png"}
+                height={55}
+                width={55}
                 alt="app_name"
               />
             </Link>

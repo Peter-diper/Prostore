@@ -8,9 +8,9 @@ const NotFoundPage = () => {
   return (
     <div className=" flex flex-col flex-center min-h-screen">
       <Image
-        src={"/images/logo.svg"}
-        width={48}
-        height={48}
+        src={"/images/logo.png"}
+        width={70}
+        height={70}
         alt={`${APP_NAME} logo`}
         priority
       />
@@ -21,7 +21,7 @@ const NotFoundPage = () => {
           <Link href={"/"}> Back To Home</Link>
         </Button>
       </div>
-    </div> 
+    </div>
   );
 };
 
