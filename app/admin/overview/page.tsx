@@ -94,7 +94,7 @@ const AdminOverviewPage = async () => {
       {/* Dashboard Content */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-7">
         {/* Chart */}
-        <Card className="min-h-[320px] shadow-sm xl:col-span-4">
+        <Card className="min-h-[420px] shadow-sm xl:col-span-4">
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold">Overview</CardTitle>
           </CardHeader>
