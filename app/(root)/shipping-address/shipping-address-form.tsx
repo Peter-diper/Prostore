@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { shippingAddressSchema } from "../../../lib/validators";
 import { ArrowRight } from "lucide-react";
-import { updateUserAddress } from "../../../lib/actions/user.action";
+import { updateUserAddress } from "../../../lib/actions/user.actions";
 import { toast } from "../../../components/ui/toast";
 
 type ShippingAddressFormValues = z.infer<typeof shippingAddressSchema>;

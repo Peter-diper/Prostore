@@ -12,7 +12,7 @@ import { prisma } from "@/db/prisma";
 import { formatError } from "../utils";
 import { ShippingAddress } from "../../types";
 import z, { success } from "zod";
-import { paymentMethodSchema } from "./../validators";
+import { paymentMethodSchema } from "../validators";
 import { id } from "zod/v4/locales";
 
 // Sign in the user with credentials

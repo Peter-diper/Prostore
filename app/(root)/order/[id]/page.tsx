@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getOrderById } from "../../../../lib/actions/order.action";
+import { getOrderById } from "../../../../lib/actions/order.actions";
 import { notFound } from "next/navigation";
 import OrderDetaiTable from "./order-details-table";
 import { ShippingAddress } from "../../../../types";

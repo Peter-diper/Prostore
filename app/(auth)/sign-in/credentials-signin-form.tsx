@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 
-import { signInWithCredentials } from "@/lib/actions/user.action";
+import { signInWithCredentials } from "@/lib/actions/user.actions";
 import { useSearchParams } from "next/navigation";
 
 const SignInButton = () => {
@@ -35,7 +35,7 @@ const CredentialsSignInForm = () => {
   const searchParams = useSearchParams();
 
   const callbackUrl = searchParams.get("callbackUrl") || "/";
-  
+
   return (
     <form className="space-y-6" action={action}>
       <input type="hidden" name="callbackUrl" value={callbackUrl} />

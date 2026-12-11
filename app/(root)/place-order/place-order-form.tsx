@@ -4,7 +4,7 @@ import { Check, Loader } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import { useRouter } from "next/navigation";
 import { useFormStatus } from "react-dom";
-import { createOrder } from "../../../lib/actions/order.action";
+import { createOrder } from "../../../lib/actions/order.actions";
 
 const PlaceOrderForm = () => {
   const router = useRouter();
@@ -12,7 +12,7 @@ const PlaceOrderForm = () => {
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
 
-    const res = await createOrder(); 
+    const res = await createOrder();
     if (res.redirectTo) {
       router.push(res.redirectTo);
     }

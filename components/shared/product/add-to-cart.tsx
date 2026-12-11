@@ -7,7 +7,7 @@ import { toast } from "../../ui/toast";
 import {
   addItemToCart,
   removeItemFromCart,
-} from "../../../lib/actions/cart.action";
+} from "../../../lib/actions/cart.actions";
 import { useTransition } from "react";
 
 const AddToCart = ({ items: item, cart }: { items: CartItem; cart?: Cart }) => {

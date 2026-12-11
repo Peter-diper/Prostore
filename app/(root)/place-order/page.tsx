@@ -1,7 +1,7 @@
 import { Metadata } from "next";
-import { getMyCart } from "../../../lib/actions/cart.action";
+import { getMyCart } from "../../../lib/actions/cart.actions";
 import { auth } from "../../../auth";
-import { getUserById } from "../../../lib/actions/user.action";
+import { getUserById } from "../../../lib/actions/user.actions";
 import { redirect } from "next/navigation";
 import { ShippingAddress } from "../../../types";
 import CheckOutSteps from "../../../components/shared/checkout-steps";

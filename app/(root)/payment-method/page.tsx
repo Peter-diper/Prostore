@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { auth } from "../../../auth";
-import { getUserById } from "../../../lib/actions/user.action";
+import { getUserById } from "../../../lib/actions/user.actions";
 import PaymentMethodForm from "./payment-method-form";
 import CheckOutSteps from "../../../components/shared/checkout-steps";
 

@@ -9,7 +9,7 @@ import { RadioGroup } from "../../../components/ui/radio-group";
 import { Button } from "../../../components/ui/button";
 import { useTransition } from "react";
 import { Input } from "../../../components/ui/input";
-import { updateProfile } from "../../../lib/actions/user.action";
+import { updateProfile } from "../../../lib/actions/user.actions";
 import { toast } from "../../../components/ui/toast";
 
 const ProfileForm = () => {

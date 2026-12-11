@@ -1,8 +1,8 @@
 import { auth } from "../../../auth";
-import { getMyCart } from "../../../lib/actions/cart.action";
+import { getMyCart } from "../../../lib/actions/cart.actions";
 import { redirect } from "next/navigation";
 import { ShippingAddress } from "../../../types";
-import { getUserById } from "../../../lib/actions/user.action";
+import { getUserById } from "../../../lib/actions/user.actions";
 import ShippingAddresForm from "./shipping-address-form";
 import CheckOutSteps from "../../../components/shared/checkout-steps";
 

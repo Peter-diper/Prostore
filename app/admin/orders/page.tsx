@@ -1,5 +1,5 @@
 import { auth } from "@/auth";
-import { getAllOrders, deleteOrder } from "../../../lib/actions/order.action";
+import { getAllOrders, deleteOrder } from "../../../lib/actions/order.actions";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";

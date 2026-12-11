@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "../../ui/button";
 import { auth } from "../../../auth";
-import { signOutUser } from "../../../lib/actions/user.action";
+import { signOutUser } from "../../../lib/actions/user.actions";
 import {
   DropdownMenu,
   DropdownMenuContent,

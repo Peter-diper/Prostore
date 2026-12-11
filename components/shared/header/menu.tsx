@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import UserButton from "./user-button";
 import MobileUserLinksButton from "./mobile-user-links";
-import { signOutUser } from "../../../lib/actions/user.action";
+import { signOutUser } from "../../../lib/actions/user.actions";
 import { auth } from "../../../auth";
 
 const Menu = async () => {

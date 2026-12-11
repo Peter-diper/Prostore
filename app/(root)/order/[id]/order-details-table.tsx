@@ -28,7 +28,7 @@ import {
   approvePaypalOrder,
   deliverOrder,
   updateOrderToPaidByCOD,
-} from "../../../../lib/actions/order.action";
+} from "../../../../lib/actions/order.actions";
 import { toast } from "../../../../components/ui/toast";
 import { Button } from "../../../../components/ui/button";
 import { useTransition } from "react";
