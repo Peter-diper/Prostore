@@ -9,8 +9,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getAllProducts } from "@/lib/actions/product.actions";
+import { deleteProduct, getAllProducts } from "@/lib/actions/product.actions";
 import { formatCurrency, formatId } from "@/lib/utils";
+import DeleteDialog from "../../../components/shared/delete-dialog";
 
 const AdminProductsPage = async (props: {
   searchParams: Promise<{
@@ -72,7 +73,7 @@ const AdminProductsPage = async (props: {
                     <Button variant="outline" size="sm">
                       <Link href={`/admin/products/${product.id}`}>Edit</Link>
                     </Button>
-                    {/* DELETE HERE */}
+                    <DeleteDialog id={product.id} action={deleteProduct} />
                   </div>
                 </TableCell>
               </TableRow>

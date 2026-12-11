@@ -26,5 +26,20 @@ export const DEFUALT_PAYMENT_METHOD = process.env.DEFAULT_PAYMENT_METHOD
   ? process.env.DEFAULT_PAYMENT_METHOD
   : "PayPal";
 
-// number of the items that should be shown in the   page
+// number of the items that should be shown in the  page
 export const PAGE_SIZE = Number(process.env.PAGE_SIZE || 12);
+
+export const productDefaultValues = {
+  name: "",
+  slug: "",
+  category: "",
+  images: [],
+  brand: "",
+  description: "",
+  price: "0",
+  stock: 0,
+  rating: "0",
+  numReviews: "0",
+  isFeatured: false,
+  banner: null,
+};

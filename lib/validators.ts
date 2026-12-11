@@ -123,3 +123,8 @@ export const updateProfileSchema = z.object({
   name: z.string().min(3, "name must be at least 3"),
   email: z.string().min(3, "email must be at least 3"),
 });
+
+// Schema for updating a product
+export const updateProductSchema = insertProductSchema.extend({
+  id: z.string().min(1, "Id is required"),
+});
