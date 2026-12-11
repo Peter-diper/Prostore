@@ -150,12 +150,10 @@ export async function updateProfile(user: { name: string; email: string }) {
 
     if (!currentUser) throw new Error("User not found");
 
-    const res = await prisma.user.update({
+    await prisma.user.update({
       where: { id: currentUser.id },
       data: { name: user.name },
     });
-
-    console.log(res);
 
     return { success: true, messsage: "User updated successfully" };
   } catch (error) {
