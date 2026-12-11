@@ -22,6 +22,8 @@ export const insertProductSchema = z.object({
   isFeatured: z.boolean(),
   banner: z.string().nullable(),
   price: curency,
+  numReviews: z.coerce.number(),
+  rating: z.string(),
 });
 
 //  schema for sign in user in
@@ -127,4 +129,8 @@ export const updateProfileSchema = z.object({
 // Schema for updating a product
 export const updateProductSchema = insertProductSchema.extend({
   id: z.string().min(1, "Id is required"),
+});
+
+export const productFormSchema = insertProductSchema.extend({
+  id: z.string().optional(),
 });
