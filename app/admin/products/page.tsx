@@ -32,8 +32,8 @@ const AdminProductsPage = async (props: {
   });
 
   return (
-    <div className="space-y-2">
-      <div className="flex-between">
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
         <h1 className="h2-bold">Products</h1>
 
         <Button variant="default">
@@ -41,7 +41,7 @@ const AdminProductsPage = async (props: {
         </Button>
       </div>
 
-      <div>
+      <div className="space-y-4">
         <Table>
           <TableHeader>
             <TableRow>
@@ -51,7 +51,7 @@ const AdminProductsPage = async (props: {
               <TableHead>CATEGORY</TableHead>
               <TableHead>STOCK</TableHead>
               <TableHead>RATING</TableHead>
-              <TableHead className="w-[100px]">ACTIONS</TableHead>
+              <TableHead className="w-[120px]">ACTIONS</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -68,10 +68,12 @@ const AdminProductsPage = async (props: {
                 <TableCell>{product.rating}</TableCell>
 
                 <TableCell>
-                  <Button variant="outline" size="sm">
-                    <Link href={`/admin/products/${product.id}`}>Edit</Link>
-                  </Button>
-                  {/* DELETE HERE */}
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm">
+                      <Link href={`/admin/products/${product.id}`}>Edit</Link>
+                    </Button>
+                    {/* DELETE HERE */}
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
